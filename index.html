@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momento Journals</title>
+    <!-- Prevent theme flash -->
+    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="brand">
+                    <span class="brand-main">MOMENTO</span>
+                    <span class="brand-sub">JOURNALS</span>
+                </div>
+                <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <!-- Moon: shown in light mode -->
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <!-- Sun: shown in dark mode -->
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                </button>
+            </div>
+            <hr class="header-hr">
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="photo-collage">
+                <div class="photo-item">
+                    <img src="assets/photo/ruins1.jpeg" alt="Ancient ruins">
+                </div>
+                <div class="photo-item">
+                    <img src="assets/photo/ruins2.jpeg" alt="Ruined columns">
+                </div>
+                <div class="photo-item">
+                    <img src="assets/photo/ruins3.jpeg" alt="Stone ruins">
+                </div>
+            </div>
+            <div class="hero-content">
+                <p class="hero-quote">Your travel companion for the journeys that mean something.</p>
+                <p class="hero-body">Capture your memories with a custom journal designed for your travels.</p>
+                <hr class="hero-hr">
+                <a href="#build-section" class="shop-link">
+                    <button class="shop-btn">SHOP NOW</button>
+                </a>
+            </div>
+        </section>
+
+        <!-- Journal Entry Card -->
+        <section class="journal-section">
+            <div class="journal-card">
+                <div class="journal-entry">
+                    <div class="journal-image">
+                        <img src="assets/japan/bridge.jpeg" alt="Nikko bridge, Kyoto">
+                    </div>
+                    <div class="journal-content">
+                        <div class="journal-header">
+                            <h3 class="journal-location">Kyoto, Japan</h3>
+                            <span class="journal-date">April 2023</span>
+                        </div>
+                        <p class="journal-text">Woke to the sound of temple bells, morning light shone through the shoji screens. I could feel time slow down. The birds outside sang and sang and sang. A blanket of warm air settled over the world.</p>
+                        <div class="sticker">
+                            <img src="assets/sticker.png" alt="Crow illustration">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Build Your Journal -->
+        <section class="build-section" id="build-section">
+            <h2 class="build-title">Build Your Journal</h2>
+            <hr class="build-hr">
+            <div class="build-content">
+
+                <div class="build-left">
+                    <!-- Journal Formats -->
+                    <div class="journal-formats">
+                        <h3 class="section-title">Select a Journal Format</h3>
+                        <div class="format-options">
+                            <div class="format-item" data-name="Digital PDF" data-price="15">
+                                <img src="assets/journals/digital.png" alt="Digital Journal PDF">
+                                <div class="item-footer">
+                                    <div class="item-info">
+                                        <span class="item-name">Digital PDF</span>
+                                        <span class="item-price">$15</span>
+                                    </div>
+                                    <button class="item-toggle" aria-label="Add Digital PDF">+</button>
+                                </div>
+                            </div>
+                            <div class="format-item" data-name="Printed Journal" data-price="25">
+                                <img src="assets/journals/printed.png" alt="Printed Journal">
+                                <div class="item-footer">
+                                    <div class="item-info">
+                                        <span class="item-name">Printed Journal</span>
+                                        <span class="item-price">$25</span>
+                                    </div>
+                                    <button class="item-toggle" aria-label="Add Printed Journal">+</button>
+                                </div>
+                            </div>
+                            <div class="format-item" data-name="Hybrid Bundle" data-price="35">
+                                <img src="assets/journals/hybrid.png" alt="Hybrid Bundle">
+                                <div class="item-footer">
+                                    <div class="item-info">
+                                        <span class="item-name">Hybrid Bundle</span>
+                                        <span class="item-price">$35</span>
+                                    </div>
+                                    <button class="item-toggle" aria-label="Add Hybrid Bundle">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add-Ons -->
+                    <div class="add-ons">
+                        <h3 class="section-title">Add-Ons</h3>
+                        <div class="addon-grid">
+                            <div class="addon-item" data-name="Sticker Pack" data-price="5">
+                                <div class="addon-img">
+                                    <img src="assets/add ons/sticker-nobg.png" alt="Sticker Pack">
+                                </div>
+                                <div class="item-footer">
+                                    <div class="item-info">
+                                        <span class="item-name">Sticker Pack</span>
+                                        <span class="item-price">$5</span>
+                                    </div>
+                                    <button class="item-toggle" aria-label="Add Sticker Pack">+</button>
+                                </div>
+                            </div>
+                            <div class="addon-item" data-name="Washi  Tape" data-price="10">
+                                <div class="addon-img">
+                                    <img src="assets/add ons/washi-tape.png" alt="Washi Tape">
+                                </div>
+                                <div class="item-footer">
+                                    <div class="item-info">
+                                        <span class="item-name">Washi Tape (5 set)</span>
+                                        <span class="item-price">$10</span>
+                                    </div>
+                                    <button class="item-toggle" aria-label="Add Washi">+</button>
+                                </div>
+                            </div>
+                            <div class="addon-item" data-name="Reflection Prompts" data-price="3">
+                                <div class="addon-img">
+                                    <img src="assets/add ons/pencils-nobg.png" alt="Reflection Prompts">
+                                </div>
+                                <div class="item-footer">
+                                    <div class="item-info">
+                                        <span class="item-name">Reflection Prompts</span>
+                                        <span class="item-price">$3</span>
+                                    </div>
+                                    <button class="item-toggle" aria-label="Add Reflection Prompts">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /.build-left -->
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <div class="summary-group">
+                        <h3 class="summary-heading">Subtotal</h3>
+                        <div class="summary-box subtotal-box">
+                            <div class="item-row"></div>
+                        </div>
+                    </div>
+
+                    <div class="summary-group">
+                        <h3 class="summary-heading">Shipping &amp; Tax</h3>
+                        <div class="summary-box">
+                            <div class="dotted-row">
+                                <span class="row-name">Shipping</span>
+                                <span class="row-dots"></span>
+                                <span class="row-amount shipping-amount">0.00</span>
+                            </div>
+                            <div class="dotted-row">
+                                <span class="row-name">Tax (11%)</span>
+                                <span class="row-dots"></span>
+                                <span class="row-amount tax-amount">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-group">
+                        <h3 class="summary-heading">Total</h3>
+                        <div class="total-box">$0.00</div>
+                        <button class="checkout-btn">Checkout</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="contact-header">
+                <h2 class="contact-title">Contact</h2>
+                <p class="required-note">*Indicates a required field</p>
+            </div>
+            <hr class="contact-hr">
+
+            <form class="contact-form">
+                <div class="form-group">
+                    <label class="form-label">Name<span class="required">*</span></label>
+                    <input type="text" class="form-input" aria-label="name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="text" class="form-input" aria-label="email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone number</label>
+                    <input type="text" class="form-input" aria-label="phone">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contact Preference</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="contact" value="email" id="pref-email">
+                            <label for="pref-email">Email</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="contact" value="phone" id="pref-phone">
+                            <label for="pref-phone">Phone</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Comment<span class="required">*</span></label>
+                    <textarea class="form-input form-textarea" aria-label="comment"></textarea>
+                </div>
+                <div class="form-submit-row">
+                    <div></div>
+                    <button type="submit" class="submit-btn">Submit</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="http://arielmolina.work/">Created by Ariel Molina | © 2025</a>
+        </footer>
+
+    </div>
+</body>
+</html>
