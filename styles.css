@@ -1,27 +1,14 @@
 /* ─── FONTS ─────────────────────────────────────────────────── */
+/* Both SIL Open Font License; see font/ */
 @font-face {
-    font-family: 'TTRamillas';
-    src: url('font/TT Ramillas Trial Regular.ttf');
-    font-weight: 400;
-    font-style: normal;
+    font-family: 'Marcellus';
+    src: url('font/Marcellus-Regular.woff2') format('woff2');
+    font-display: swap;
 }
 @font-face {
-    font-family: 'TTRamillas';
-    src: url('font/TT Ramillas Trial Italic.ttf');
-    font-weight: 400;
-    font-style: italic;
-}
-@font-face {
-    font-family: 'TTRamillas';
-    src: url('font/TT Ramillas Trial Black.ttf');
-    font-weight: 900;
-    font-style: normal;
-}
-@font-face {
-    font-family: 'TTHoves';
-    src: url('font/TT Hoves Pro Trial Regular.ttf');
-    font-weight: 400;
-    font-style: normal;
+    font-family: 'Instrument Sans';
+    src: url('font/InstrumentSans-Regular.woff2') format('woff2');
+    font-display: swap;
 }
 
 /* ─── CSS RESET ─────────────────────────────────────────────── */
@@ -54,13 +41,16 @@ table { border-collapse: collapse; border-spacing: 0; }
 /*
   φ = 1.618
 
-  Type:  --fs-xs 0.75 | --fs-sm 0.875 | --fs-base 1 | --fs-lg 1.618 | --fs-xl 2.618 
+  Type:  --fs-sm 0.875 | --fs-base 1 | --fs-md 1.125 | --fs-lg 1.618 | --fs-xl 2.618 
   Space: --sp-1 0.382 | --sp-2 0.618  | --sp-3 1    | --sp-4 1.618  | --sp-5 2.618  | --sp-6 4.236 | --sp-7 6.854
 */
 :root {
-    --fs-xs:   0.875rem;
+    --serif: 'Marcellus', serif;
+    --sans:  'Instrument Sans', sans-serif;
+
     --fs-sm:   0.875rem;
     --fs-base: 1rem;
+    --fs-md:   1.125rem;
     --fs-lg:   1.618rem;
     --fs-xl:   2.618rem;
 
@@ -72,11 +62,15 @@ table { border-collapse: collapse; border-spacing: 0; }
     --sp-6: 4.236rem;
     --sp-7: 6.854rem;
 
+    --radius:    8px;
+    --radius-sm: 4px;
+
     /* Light theme */
     --bg:           #fdf9f1;
     --bg-card:      #f7f2e8;
     --text:         #211812;
-    --text-muted:   #888;
+    --text-muted:   #6f665c;
+    --error:        #b03030;
     --text-light:   #5a4a38;
     --btn-bg:       #7a614b;
     --btn-bg-hover: #5c4533;
@@ -92,6 +86,7 @@ table { border-collapse: collapse; border-spacing: 0; }
     --bg-card:      #252018;
     --text:         #f0e8d8;
     --text-muted:   #a09080;
+    --error:        #f09a8a;
     --text-light:   #c8bfb0;
     --btn-bg:       #a08060;
     --btn-bg-hover: #c4a07a;
@@ -109,7 +104,7 @@ html { scroll-behavior: smooth; overflow-x: clip; }
 body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: var(--fs-base);
     line-height: 1.618;
     max-width: 90vw;
@@ -119,7 +114,7 @@ body {
 }
 
 h1, h2, h3 {
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-weight: 400;
     color: var(--text);
     line-height: 1.2;
@@ -171,7 +166,7 @@ hr {
 }
 
 .brand-main {
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-weight: 400;
     font-size: clamp(2.618rem, 6vw, 4.236rem);
     line-height: 1;
@@ -180,7 +175,7 @@ hr {
 }
 
 .brand-sub {
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: var(--fs-sm);
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -200,8 +195,6 @@ hr {
     min-height: 55vh;
 }
 
-.shop-link { text-decoration: none; }
-
 /* Photo collage */
 .photo-collage {
     position: relative;
@@ -218,11 +211,11 @@ hr {
     background: var(--photo-bg);
     box-shadow: 0 var(--sp-2) var(--sp-4) var(--shadow);
     border: 1px solid rgba(0,0,0,0.08);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1),
                 box-shadow 0.3s ease;
 }
-.photo-item img { width: 100%; height: auto; display: block; }
+.photo-item img { width: 100%; height: auto; display: block; background: var(--bg-card); }
 
 /* Pre-settle positions */
 .photo-item:nth-child(1) { top: 35%; left: 0%;   transform: rotate(-18deg) translate(10px, -12px); z-index: 3; }
@@ -244,23 +237,20 @@ hr {
     display: flex;
     flex-direction: column;
     gap: var(--sp-4);
-    text-align: right;
 }
 
 .hero-quote {
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: clamp(var(--fs-lg), 3vw, var(--fs-xl));
     line-height: 1.3;
     color: var(--text-light);
-    text-align: right;
 }
 
 .hero-body {
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: var(--fs-base);
     line-height: 1.618;
     color: var(--text-light);
-    text-align: right;
 }
 
 .hero-hr { margin: 0; }
@@ -269,14 +259,15 @@ hr {
     display: block;
     width: 100%;
     padding: var(--sp-3) var(--sp-4);
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: var(--fs-base);
     letter-spacing: 0.12em;
     text-align: center;
+    text-decoration: none;
     background: var(--btn-bg);
     color: var(--btn-text);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
     transition: background 0.25s, transform 0.2s;
 }
@@ -288,7 +279,7 @@ hr {
 .journal-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius);
     padding: var(--sp-5);
     transform: rotate(-0.8deg);
     box-shadow: 0 var(--sp-2) var(--sp-5) var(--shadow);
@@ -301,7 +292,7 @@ hr {
 }
 
 .journal-image { width: 380px; flex-shrink: 0; }
-.journal-image img { width: 100%; height: auto; display: block; border-radius: 2px ; }
+.journal-image img { width: 100%; height: auto; display: block; background: var(--border); border-radius: var(--radius-sm); }
 
 .journal-content { flex: 1; }
 
@@ -364,14 +355,14 @@ hr {
 .build-left fieldset { min-width: 0; }
 
 .section-title {
-    font-size: 1.375rem;
+    font-size: var(--fs-lg);
     margin-bottom: var(--sp-3);
 }
 
 /* Shared item text */
-.item-name  { font-size: 1.125rem; line-height: 1.3; }
+.item-name  { font-size: var(--fs-md); line-height: 1.3; }
 .item-price, .item-desc {
-    font-family: 'TTHoves', sans-serif;
+    font-family: var(--sans);
     font-size: var(--fs-sm);
     line-height: 1.45;
 }
@@ -388,7 +379,7 @@ hr {
     height: 1.5rem;
     margin: 0;
     border: 1.5px solid var(--btn-bg);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--bg);
     cursor: pointer;
     transition: background 0.2s;
@@ -421,7 +412,7 @@ hr {
     place-items: center;
     aspect-ratio: 4 / 5;
     background: var(--bg-card);
-    border-radius: 8px;
+    border-radius: var(--radius);
     box-shadow: inset 0 0 0 1px var(--border);
     transition: box-shadow 0.2s;
 }
@@ -429,7 +420,7 @@ hr {
     width: 62%;
     max-width: 165px; /* native size of the artwork */
     height: auto;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     box-shadow: 0 var(--sp-2) var(--sp-4) var(--shadow-hover);
     transition: transform 0.3s ease;
 }
@@ -464,7 +455,7 @@ hr {
     width: 64px;
     height: 64px;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: var(--radius);
 }
 .addon-thumb img {
     display: block;
@@ -482,9 +473,9 @@ hr {
     padding: var(--sp-4);
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    font-family: 'TTHoves', sans-serif;
-    font-size: 0.9375rem;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: var(--fs-base);
     line-height: 1.5;
 }
 .order-message { color: var(--text-light); }
@@ -502,7 +493,7 @@ hr {
     background: none;
     border: none;
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     color: var(--text-light);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -532,12 +523,12 @@ hr {
 .checkout-btn {
     width: 100%;
     padding: var(--sp-3) var(--sp-4);
-    font-family: 'TTHoves', sans-serif;
+    font-family: var(--sans);
     font-size: var(--fs-base);
     background: var(--btn-bg);
     color: var(--btn-text);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
     transition: background 0.25s;
 }
@@ -562,8 +553,8 @@ hr {
 .contact-title { font-size: var(--fs-xl); }
 .required-note {
     color: var(--text-muted);
-    font-size: var(--fs-xs);
-    font-family: 'TTRamillas', serif;
+    font-size: var(--fs-sm);
+    font-family: var(--serif);
 }
 .contact-hr { margin-bottom: var(--sp-5); }
 
@@ -576,26 +567,27 @@ hr {
 }
 
 .form-label {
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: var(--fs-base);
     color: var(--text);
     padding-top: var(--sp-2);
 }
-.required { color: #b03030; }
+.required { color: var(--error); }
 
 .form-input {
     width: 100%;
     padding: var(--sp-2) var(--sp-3);
     border: 1.5px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: var(--fs-base);
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     background: var(--bg);
     color: var(--text);
     transition: border-color 0.25s;
 }
-.form-input:focus { outline: none; border-color: var(--btn-bg); }
-.input-error { border-color: #b03030; }
+.form-input:focus { outline: 2px solid var(--btn-bg); outline-offset: 1px; }
+.radio-item input:focus-visible + label { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
+.input-error { border-color: var(--error); }
 .form-textarea { height: 110px; resize: vertical; }
 
 /* Custom radio → rounded-square toggles */
@@ -607,8 +599,8 @@ hr {
     display: inline-block;
     padding: var(--sp-1) var(--sp-4);
     border: 1.5px solid var(--border);
-    border-radius: 8px;
-    font-family: 'TTRamillas', serif;
+    border-radius: var(--radius);
+    font-family: var(--serif);
     font-size: var(--fs-base);
     color: var(--text);
     background: var(--bg);
@@ -624,9 +616,9 @@ hr {
 .radio-item label:hover { border-color: var(--btn-bg); }
 
 .form-error {
-    color: #b03030;
-    font-size: var(--fs-xs);
-    font-family: 'TTRamillas', serif;
+    color: var(--error);
+    font-size: var(--fs-sm);
+    font-family: var(--serif);
     margin-top: calc(-1 * var(--sp-2));
     margin-bottom: var(--sp-1);
     display: block;
@@ -642,12 +634,12 @@ hr {
 
 .submit-btn {
     padding: var(--sp-2) var(--sp-5);
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: var(--fs-base);
     background: var(--btn-bg);
     color: var(--btn-text);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
     transition: background 0.25s, transform 0.2s;
     justify-self: start;
@@ -656,7 +648,7 @@ hr {
 
 .thank-you {
     margin-top: var(--sp-4);
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     font-size: var(--fs-base);
     color: var(--btn-bg-hover);
     padding: var(--sp-3) 0;
@@ -669,7 +661,7 @@ hr {
     padding: var(--sp-4) 0 var(--sp-3);
     color: var(--text-muted);
     font-size: var(--fs-sm);
-    font-family: 'TTRamillas', serif;
+    font-family: var(--serif);
     border-top: 1px solid var(--border);
     margin-top: var(--sp-5);
 }
@@ -682,7 +674,6 @@ hr {
 }
 
 .footer a:hover {
-    font-style: italic;
     letter-spacing: 2px;
     transition: 0.2s ease-in-out letter-spacing; 
 }
@@ -729,7 +720,7 @@ hr {
     body { max-width: 100%; margin: 0; padding: 0 var(--sp-3); }
 
     .brand-main { font-size: clamp(2rem, 10vw, 2.618rem); }
-    .brand-sub  { font-size: var(--fs-xs); }
+    .brand-sub  { font-size: var(--fs-sm); }
 
     .photo-collage { height: 68vw; max-height: unset; }
     .photo-item { width: 38vw; max-width: unset; }
@@ -751,4 +742,13 @@ hr {
 
     .contact-header { flex-direction: column; gap: var(--sp-1); }
     .radio-group { gap: var(--sp-2); }
+}
+
+/* ─── REDUCED MOTION ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

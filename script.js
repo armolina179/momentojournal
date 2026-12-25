@@ -102,10 +102,10 @@ function initShop() {
 // CONTACT FORM VALIDATION
 function contactForm() {
   const form = document.querySelector("form");
-  const nameInput = form.querySelector("input[aria-label='name']");
-  const emailInput = form.querySelector("input[aria-label='email']");
-  const phoneInput = form.querySelector("input[aria-label='phone']");
-  const commentInput = form.querySelector("textarea[aria-label='comment']");
+  const nameInput = form.querySelector("#contact-name");
+  const emailInput = form.querySelector("#contact-email");
+  const phoneInput = form.querySelector("#contact-phone");
+  const commentInput = form.querySelector("#contact-comment");
   const contactPreferenceInputs = form.querySelectorAll("input[name='contact']");
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

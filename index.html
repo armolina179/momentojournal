@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Momento Journals</title>
     <!-- Prevent theme flash -->
-    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+    <script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
@@ -15,10 +15,10 @@
         <!-- Header -->
         <header class="header">
             <div class="header-top">
-                <div class="brand">
+                <h1 class="brand">
                     <span class="brand-main">MOMENTO</span>
                     <span class="brand-sub">JOURNALS</span>
-                </div>
+                </h1>
                 <button class="dark-mode-toggle" aria-label="Toggle dark mode">
                     <!-- Moon: shown in light mode -->
                     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -45,22 +45,20 @@
         <section class="hero-section">
             <div class="photo-collage">
                 <div class="photo-item">
-                    <img src="assets/photo/ruins1.jpeg" alt="Ancient ruins">
+                    <img src="assets/photo/ruins1.webp" width="600" height="473" alt="Ancient ruins">
                 </div>
                 <div class="photo-item">
-                    <img src="assets/photo/ruins2.jpeg" alt="Ruined columns">
+                    <img src="assets/photo/ruins2.webp" width="600" height="484" alt="Ruined columns">
                 </div>
                 <div class="photo-item">
-                    <img src="assets/photo/ruins3.jpeg" alt="Stone ruins">
+                    <img src="assets/photo/ruins3.webp" width="600" height="802" alt="Stone ruins">
                 </div>
             </div>
             <div class="hero-content">
                 <p class="hero-quote">Your travel companion for the journeys that mean something.</p>
                 <p class="hero-body">Capture your memories with a custom journal designed for your travels.</p>
                 <hr class="hero-hr">
-                <a href="#build-section" class="shop-link">
-                    <button class="shop-btn">SHOP NOW</button>
-                </a>
+                <a href="#build-section" class="shop-btn">SHOP NOW</a>
             </div>
         </section>
 
@@ -69,16 +67,16 @@
             <div class="journal-card">
                 <div class="journal-entry">
                     <div class="journal-image">
-                        <img src="assets/japan/bridge.jpeg" alt="Nikko bridge, Kyoto">
+                        <img src="assets/japan/bridge.webp" width="1200" height="954" loading="lazy" alt="Red arched bridge over a wooded river">
                     </div>
                     <div class="journal-content">
                         <div class="journal-header">
-                            <h3 class="journal-location">Kyoto, Japan</h3>
+                            <h2 class="journal-location">Kyoto, Japan</h2>
                             <span class="journal-date">April 2023</span>
                         </div>
                         <p class="journal-text">Woke to the sound of temple bells, morning light shone through the shoji screens. I could feel time slow down. The birds outside sang and sang and sang. A blanket of warm air settled over the world.</p>
                         <div class="sticker">
-                            <img src="assets/sticker.png" alt="Crow illustration">
+                            <img src="assets/sticker.webp" width="360" height="469" loading="lazy" alt="Crow illustration">
                         </div>
                     </div>
                 </div>
@@ -97,7 +95,7 @@
                         <div class="format-grid">
                             <label class="format-card">
                                 <input class="pick" type="radio" name="format" data-name="Digital PDF" data-price="15" aria-describedby="digital-desc" aria-label="Digital PDF, $15">
-                                <span class="format-tile"><img src="assets/journals/digital.png" width="165" height="228" alt=""></span>
+                                <span class="format-tile"><img loading="lazy" src="assets/journals/digital.png" width="165" height="228" alt=""></span>
                                 <span class="format-info">
                                     <span class="item-name">Digital PDF</span>
                                     <span class="item-price">$15</span>
@@ -106,7 +104,7 @@
                             </label>
                             <label class="format-card">
                                 <input class="pick" type="radio" name="format" data-name="Printed Journal" data-price="25" data-ships aria-describedby="printed-desc" aria-label="Printed Journal, $25">
-                                <span class="format-tile"><img src="assets/journals/printed.png" width="165" height="228" alt=""></span>
+                                <span class="format-tile"><img loading="lazy" src="assets/journals/printed.png" width="165" height="228" alt=""></span>
                                 <span class="format-info">
                                     <span class="item-name">Printed Journal</span>
                                     <span class="item-price">$25</span>
@@ -115,7 +113,7 @@
                             </label>
                             <label class="format-card">
                                 <input class="pick" type="radio" name="format" data-name="Hybrid Bundle" data-price="35" data-ships aria-describedby="hybrid-desc" aria-label="Hybrid Bundle, $35">
-                                <span class="format-tile"><img src="assets/journals/hybrid.png" width="165" height="228" alt=""></span>
+                                <span class="format-tile"><img loading="lazy" src="assets/journals/hybrid.png" width="165" height="228" alt=""></span>
                                 <span class="format-info">
                                     <span class="item-name">Hybrid Bundle</span>
                                     <span class="item-price">$35</span>
@@ -129,7 +127,7 @@
                         <legend class="section-title">Add extras</legend>
                         <div class="addon-list">
                             <label class="addon-row">
-                                <span class="addon-thumb"><img src="assets/add ons/sticker-nobg.png" width="64" height="64" alt=""></span>
+                                <span class="addon-thumb"><img loading="lazy" src="assets/add ons/sticker-nobg.png" width="64" height="64" alt=""></span>
                                 <span class="addon-info">
                                     <span class="item-name">Sticker Pack</span>
                                     <span class="item-desc">Decorate your pages</span>
@@ -138,7 +136,7 @@
                                 <input class="pick" type="checkbox" data-name="Sticker Pack" data-price="5" data-ships aria-label="Sticker Pack, $5">
                             </label>
                             <label class="addon-row">
-                                <span class="addon-thumb"><img src="assets/add ons/washi-tape.png" width="64" height="64" alt=""></span>
+                                <span class="addon-thumb"><img loading="lazy" src="assets/add ons/washi-tape.png" width="64" height="64" alt=""></span>
                                 <span class="addon-info">
                                     <span class="item-name">Washi Tape</span>
                                     <span class="item-desc">Set of 5 rolls</span>
@@ -147,7 +145,7 @@
                                 <input class="pick" type="checkbox" data-name="Washi Tape" data-price="10" data-ships aria-label="Washi Tape, $10">
                             </label>
                             <label class="addon-row">
-                                <span class="addon-thumb"><img src="assets/add ons/pencils-nobg.png" width="64" height="64" alt=""></span>
+                                <span class="addon-thumb"><img loading="lazy" src="assets/add ons/pencils-nobg.png" width="64" height="64" alt=""></span>
                                 <span class="addon-info">
                                     <span class="item-name">Reflection Prompts</span>
                                     <span class="item-desc">Ideas for what to write</span>
@@ -165,9 +163,9 @@
                     <p class="order-message" role="status"></p>
                     <ul class="order-lines"></ul>
                     <dl class="order-costs">
-                        <div><dt>Shipping</dt><dd class="shipping-amount"></dd></div>
-                        <div><dt>Tax (11%)</dt><dd class="tax-amount"></dd></div>
-                        <div class="order-total"><dt>Total</dt><dd class="total-amount" aria-live="polite"></dd></div>
+                        <div><dt>Shipping</dt><dd class="shipping-amount">$0.00</dd></div>
+                        <div><dt>Tax (11%)</dt><dd class="tax-amount">$0.00</dd></div>
+                        <div class="order-total"><dt>Total</dt><dd class="total-amount" aria-live="polite">$0.00</dd></div>
                     </dl>
                     <button type="button" class="checkout-btn">Checkout</button>
                 </aside>
@@ -183,22 +181,22 @@
             </div>
             <hr class="contact-hr">
 
-            <form class="contact-form">
+            <form class="contact-form" novalidate>
                 <div class="form-group">
-                    <label class="form-label">Name<span class="required">*</span></label>
-                    <input type="text" class="form-input" aria-label="name">
+                    <label class="form-label" for="contact-name">Name<span class="required">*</span></label>
+                    <input type="text" class="form-input" id="contact-name" autocomplete="name" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Email</label>
-                    <input type="text" class="form-input" aria-label="email">
+                    <label class="form-label" for="contact-email">Email</label>
+                    <input type="email" class="form-input" id="contact-email" autocomplete="email">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Phone number</label>
-                    <input type="text" class="form-input" aria-label="phone">
+                    <label class="form-label" for="contact-phone">Phone number</label>
+                    <input type="tel" class="form-input" id="contact-phone" autocomplete="tel">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Contact Preference</label>
-                    <div class="radio-group">
+                    <span class="form-label" id="pref-label">Contact Preference</span>
+                    <div class="radio-group" role="radiogroup" aria-labelledby="pref-label">
                         <div class="radio-item">
                             <input type="radio" name="contact" value="email" id="pref-email">
                             <label for="pref-email">Email</label>
@@ -210,8 +208,8 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Comment<span class="required">*</span></label>
-                    <textarea class="form-input form-textarea" aria-label="comment"></textarea>
+                    <label class="form-label" for="contact-comment">Comment<span class="required">*</span></label>
+                    <textarea class="form-input form-textarea" id="contact-comment" required></textarea>
                 </div>
                 <div class="form-submit-row">
                     <div></div>
