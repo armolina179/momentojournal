@@ -92,118 +92,85 @@
             <div class="build-content">
 
                 <div class="build-left">
-                    <!-- Journal Formats -->
-                    <div class="journal-formats">
-                        <h3 class="section-title">Select a Journal Format</h3>
-                        <div class="format-options">
-                            <div class="format-item" data-name="Digital PDF" data-price="15">
-                                <img src="assets/journals/digital.png" alt="Digital Journal PDF">
-                                <div class="item-footer">
-                                    <div class="item-info">
-                                        <span class="item-name">Digital PDF</span>
-                                        <span class="item-price">$15</span>
-                                    </div>
-                                    <button class="item-toggle" aria-label="Add Digital PDF">+</button>
-                                </div>
-                            </div>
-                            <div class="format-item" data-name="Printed Journal" data-price="25">
-                                <img src="assets/journals/printed.png" alt="Printed Journal">
-                                <div class="item-footer">
-                                    <div class="item-info">
-                                        <span class="item-name">Printed Journal</span>
-                                        <span class="item-price">$25</span>
-                                    </div>
-                                    <button class="item-toggle" aria-label="Add Printed Journal">+</button>
-                                </div>
-                            </div>
-                            <div class="format-item" data-name="Hybrid Bundle" data-price="35">
-                                <img src="assets/journals/hybrid.png" alt="Hybrid Bundle">
-                                <div class="item-footer">
-                                    <div class="item-info">
-                                        <span class="item-name">Hybrid Bundle</span>
-                                        <span class="item-price">$35</span>
-                                    </div>
-                                    <button class="item-toggle" aria-label="Add Hybrid Bundle">+</button>
-                                </div>
-                            </div>
+                    <fieldset>
+                        <legend class="section-title">Choose a format</legend>
+                        <div class="format-grid">
+                            <label class="format-card">
+                                <input class="pick" type="radio" name="format" data-name="Digital PDF" data-price="15" aria-describedby="digital-desc" aria-label="Digital PDF, $15">
+                                <span class="format-tile"><img src="assets/journals/digital.png" width="165" height="228" alt=""></span>
+                                <span class="format-info">
+                                    <span class="item-name">Digital PDF</span>
+                                    <span class="item-price">$15</span>
+                                    <span class="item-desc" id="digital-desc">Print it at home or fill it in on a tablet.</span>
+                                </span>
+                            </label>
+                            <label class="format-card">
+                                <input class="pick" type="radio" name="format" data-name="Printed Journal" data-price="25" data-ships aria-describedby="printed-desc" aria-label="Printed Journal, $25">
+                                <span class="format-tile"><img src="assets/journals/printed.png" width="165" height="228" alt=""></span>
+                                <span class="format-info">
+                                    <span class="item-name">Printed Journal</span>
+                                    <span class="item-price">$25</span>
+                                    <span class="item-desc" id="printed-desc">A paper journal, ready to pack.</span>
+                                </span>
+                            </label>
+                            <label class="format-card">
+                                <input class="pick" type="radio" name="format" data-name="Hybrid Bundle" data-price="35" data-ships aria-describedby="hybrid-desc" aria-label="Hybrid Bundle, $35">
+                                <span class="format-tile"><img src="assets/journals/hybrid.png" width="165" height="228" alt=""></span>
+                                <span class="format-info">
+                                    <span class="item-name">Hybrid Bundle</span>
+                                    <span class="item-price">$35</span>
+                                    <span class="item-desc" id="hybrid-desc">The printed journal and the PDF together.</span>
+                                </span>
+                            </label>
                         </div>
-                    </div>
+                    </fieldset>
 
-                    <!-- Add-Ons -->
-                    <div class="add-ons">
-                        <h3 class="section-title">Add-Ons</h3>
-                        <div class="addon-grid">
-                            <div class="addon-item" data-name="Sticker Pack" data-price="5">
-                                <div class="addon-img">
-                                    <img src="assets/add ons/sticker-nobg.png" alt="Sticker Pack">
-                                </div>
-                                <div class="item-footer">
-                                    <div class="item-info">
-                                        <span class="item-name">Sticker Pack</span>
-                                        <span class="item-price">$5</span>
-                                    </div>
-                                    <button class="item-toggle" aria-label="Add Sticker Pack">+</button>
-                                </div>
-                            </div>
-                            <div class="addon-item" data-name="Washi  Tape" data-price="10">
-                                <div class="addon-img">
-                                    <img src="assets/add ons/washi-tape.png" alt="Washi Tape">
-                                </div>
-                                <div class="item-footer">
-                                    <div class="item-info">
-                                        <span class="item-name">Washi Tape (5 set)</span>
-                                        <span class="item-price">$10</span>
-                                    </div>
-                                    <button class="item-toggle" aria-label="Add Washi">+</button>
-                                </div>
-                            </div>
-                            <div class="addon-item" data-name="Reflection Prompts" data-price="3">
-                                <div class="addon-img">
-                                    <img src="assets/add ons/pencils-nobg.png" alt="Reflection Prompts">
-                                </div>
-                                <div class="item-footer">
-                                    <div class="item-info">
-                                        <span class="item-name">Reflection Prompts</span>
-                                        <span class="item-price">$3</span>
-                                    </div>
-                                    <button class="item-toggle" aria-label="Add Reflection Prompts">+</button>
-                                </div>
-                            </div>
+                    <fieldset>
+                        <legend class="section-title">Add extras</legend>
+                        <div class="addon-list">
+                            <label class="addon-row">
+                                <span class="addon-thumb"><img src="assets/add ons/sticker-nobg.png" width="64" height="64" alt=""></span>
+                                <span class="addon-info">
+                                    <span class="item-name">Sticker Pack</span>
+                                    <span class="item-desc">Decorate your pages</span>
+                                </span>
+                                <span class="item-price">$5</span>
+                                <input class="pick" type="checkbox" data-name="Sticker Pack" data-price="5" data-ships aria-label="Sticker Pack, $5">
+                            </label>
+                            <label class="addon-row">
+                                <span class="addon-thumb"><img src="assets/add ons/washi-tape.png" width="64" height="64" alt=""></span>
+                                <span class="addon-info">
+                                    <span class="item-name">Washi Tape</span>
+                                    <span class="item-desc">Set of 5 rolls</span>
+                                </span>
+                                <span class="item-price">$10</span>
+                                <input class="pick" type="checkbox" data-name="Washi Tape" data-price="10" data-ships aria-label="Washi Tape, $10">
+                            </label>
+                            <label class="addon-row">
+                                <span class="addon-thumb"><img src="assets/add ons/pencils-nobg.png" width="64" height="64" alt=""></span>
+                                <span class="addon-info">
+                                    <span class="item-name">Reflection Prompts</span>
+                                    <span class="item-desc">Ideas for what to write</span>
+                                </span>
+                                <span class="item-price">$3</span>
+                                <input class="pick" type="checkbox" data-name="Reflection Prompts" data-price="3" data-ships aria-label="Reflection Prompts, $3">
+                            </label>
                         </div>
-                    </div>
-                </div><!-- /.build-left -->
+                    </fieldset>
+                </div>
 
                 <!-- Order Summary -->
-                <div class="order-summary">
-                    <div class="summary-group">
-                        <h3 class="summary-heading">Subtotal</h3>
-                        <div class="summary-box subtotal-box">
-                            <div class="item-row"></div>
-                        </div>
-                    </div>
-
-                    <div class="summary-group">
-                        <h3 class="summary-heading">Shipping &amp; Tax</h3>
-                        <div class="summary-box">
-                            <div class="dotted-row">
-                                <span class="row-name">Shipping</span>
-                                <span class="row-dots"></span>
-                                <span class="row-amount shipping-amount">0.00</span>
-                            </div>
-                            <div class="dotted-row">
-                                <span class="row-name">Tax (11%)</span>
-                                <span class="row-dots"></span>
-                                <span class="row-amount tax-amount">0.00</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="summary-group">
-                        <h3 class="summary-heading">Total</h3>
-                        <div class="total-box">$0.00</div>
-                        <button class="checkout-btn">Checkout</button>
-                    </div>
-                </div>
+                <aside class="order-summary" aria-label="Your order">
+                    <h3 class="section-title">Your order</h3>
+                    <p class="order-message" role="status"></p>
+                    <ul class="order-lines"></ul>
+                    <dl class="order-costs">
+                        <div><dt>Shipping</dt><dd class="shipping-amount"></dd></div>
+                        <div><dt>Tax (11%)</dt><dd class="tax-amount"></dd></div>
+                        <div class="order-total"><dt>Total</dt><dd class="total-amount" aria-live="polite"></dd></div>
+                    </dl>
+                    <button type="button" class="checkout-btn">Checkout</button>
+                </aside>
 
             </div>
         </section>

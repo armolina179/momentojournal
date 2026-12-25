@@ -42,125 +42,61 @@ function initPhotoMicroInteractions() {
 
 }
 
-// COST CALCULATOR
-function costCalc() {
-  const TAX_RATE = 0.11;
-  const SHIPPING_RATE = 5.00;
+// SHOP — the inputs hold the selection; the order panel is drawn from them.
+function initShop() {
+  const TAX_PERCENT = 11;
+  const SHIPPING = 500; // cents; only charged when something physical is in the order
 
-  let selectedFormat = null;
-  let selectedAddons = new Set();
+  const shop = document.querySelector(".build-section");
+  const inputs = [...shop.querySelectorAll(".pick")];
+  const lines = shop.querySelector(".order-lines");
+  const message = shop.querySelector(".order-message");
+  const checkoutBtn = shop.querySelector(".checkout-btn");
+  const money = cents => `$${(cents / 100).toFixed(2)}`;
 
-  const subtotalBox = document.querySelector(".subtotal-box .item-row");
-  const shippingEl = document.querySelector(".shipping-amount");
-  const taxEl = document.querySelector(".tax-amount");
-  const totalBox = document.querySelector(".total-box");
-  const checkoutBtn = document.querySelector(".checkout-btn");
-  const formatItems = document.querySelectorAll(".format-item");
-  const addonItems = document.querySelectorAll(".addon-item");
-
-  function getSubtotal() {
-    let total = selectedFormat ? selectedFormat.price : 0;
-    selectedAddons.forEach(addon => total += addon.price);
-    return total;
-  }
-
-  function makeDottedRow(name, amount) {
-    const row = document.createElement("div");
-    row.className = "dotted-row";
-    row.innerHTML = `<span class="row-name">${name}</span><span class="row-dots"></span><span class="row-amount">${amount}</span>`;
-    return row;
-  }
-
-  function updateDisplay() {
-    subtotalBox.innerHTML = "";
-
-    const subtotal = getSubtotal();
-
-    if (selectedFormat) {
-      subtotalBox.appendChild(makeDottedRow(selectedFormat.name, selectedFormat.price.toFixed(2)));
-    }
-
-    selectedAddons.forEach(addon => {
-      subtotalBox.appendChild(makeDottedRow(addon.name, addon.price.toFixed(2)));
+  function makeLine(input) {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    const price = document.createElement("span");
+    const remove = document.createElement("button");
+    name.textContent = input.dataset.name;
+    price.textContent = money(input.dataset.price * 100);
+    remove.type = "button";
+    remove.className = "order-remove";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove ${input.dataset.name}`);
+    remove.addEventListener("click", () => {
+      input.checked = false;
+      update();
+      input.focus({ preventScroll: true });
     });
-
-    if (subtotal === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty-row";
-      empty.textContent = "No items selected";
-      subtotalBox.appendChild(empty);
-    }
-
-    const shipping = subtotal > 0 ? SHIPPING_RATE : 0;
-    const tax = subtotal * TAX_RATE;
-    const total = subtotal + shipping + tax;
-
-    shippingEl.textContent = shipping.toFixed(2);
-    taxEl.textContent = tax.toFixed(2);
-    totalBox.textContent = `$${total.toFixed(2)}`;
+    li.append(name, price, remove);
+    return li;
   }
 
-  function setToggleBtn(item, active) {
-    const btn = item.querySelector(".item-toggle");
-    if (!btn) return;
-    btn.textContent = active ? "−" : "+";
-    btn.classList.toggle("active", active);
+  function update(note = "Choose a format to get started.") {
+    const picked = inputs.filter(i => i.checked);
+    const subtotal = picked.reduce((sum, i) => sum + i.dataset.price * 100, 0);
+    const ships = picked.some(i => "ships" in i.dataset);
+    const shipping = ships ? SHIPPING : 0;
+    const tax = Math.round(subtotal * TAX_PERCENT / 100);
+
+    lines.replaceChildren(...picked.map(makeLine));
+    message.textContent = picked.length ? "" : note;
+    shop.querySelector(".shipping-amount").textContent = picked.length && !ships ? "Free" : money(shipping);
+    shop.querySelector(".tax-amount").textContent = money(tax);
+    shop.querySelector(".total-amount").textContent = money(subtotal + shipping + tax);
+    checkoutBtn.disabled = !picked.length;
   }
 
-  formatItems.forEach(item => {
-    item.querySelector(".item-toggle").addEventListener("click", e => {
-      e.stopPropagation();
-      const name = item.dataset.name;
-      const price = parseFloat(item.dataset.price);
-
-      if (selectedFormat && selectedFormat.name === name) {
-        selectedFormat = null;
-        item.classList.remove("selected");
-        setToggleBtn(item, false);
-      } else {
-        formatItems.forEach(f => { f.classList.remove("selected"); setToggleBtn(f, false); });
-        selectedFormat = { name, price };
-        item.classList.add("selected");
-        setToggleBtn(item, true);
-      }
-      updateDisplay();
-    });
-  });
-
-  addonItems.forEach(item => {
-    item.querySelector(".item-toggle").addEventListener("click", e => {
-      e.stopPropagation();
-      const name = item.dataset.name;
-      const price = parseFloat(item.dataset.price);
-
-      const existing = [...selectedAddons].find(a => a.name === name);
-      if (existing) {
-        selectedAddons.delete(existing);
-        item.classList.remove("selected");
-        setToggleBtn(item, false);
-      } else {
-        selectedAddons.add({ name, price });
-        item.classList.add("selected");
-        setToggleBtn(item, true);
-      }
-      updateDisplay();
-    });
-  });
+  inputs.forEach(i => i.addEventListener("change", () => update()));
 
   checkoutBtn.addEventListener("click", () => {
-    if (!selectedFormat && selectedAddons.size === 0) {
-      alert("Please select a journal format before checking out.");
-      return;
-    }
-    console.log("Thank you for placing your order! This is a simulated product.");
-    selectedFormat = null;
-    selectedAddons.clear();
-    formatItems.forEach(f => { f.classList.remove("selected"); setToggleBtn(f, false); });
-    addonItems.forEach(a => { a.classList.remove("selected"); setToggleBtn(a, false); });
-    updateDisplay();
+    inputs.forEach(i => { i.checked = false; });
+    update("Thank you! This is a demo shop, so nothing was charged and nothing will ship.");
   });
 
-  updateDisplay();
+  update();
 }
 
 // CONTACT FORM VALIDATION
@@ -252,6 +188,6 @@ function contactForm() {
 document.addEventListener("DOMContentLoaded", () => {
   initDarkMode();
   initPhotoMicroInteractions();
-  costCalc();
+  initShop();
   contactForm();
 });
